@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>E-Raport — SMK 17 Agustus 1945-2 Jakarta</title>
+<meta name="description" content="E-Raport SMK 17 Agustus 1945-2 Jakarta — modern, aman, responsif" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #0b0f14;             /* dark background */
+    --bg-2: rgba(255,255,255,0.02);
+    --panel: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.06);
+    --accent: #39d98a;          /* green accent */
+    --accent-2: #3db4ff;        /* blue accent */
+    --muted: #9aa4ad;
+    --glass-blur: 10px;
+    --radius: 14px;
+    --max-w: 1100px;
+    --text: #e6eef3;
+    --glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+
+  /* Light mode variables (when .light-mode applied to html) */
+  html.light-mode{
+    --bg-1: linear-gradient(180deg,#f2fbff,#eef6ff);
+    --panel: rgba(255,255,255,0.8);
+    --glass-border: rgba(0,0,0,0.06);
+    --accent: #12664a;
+    --accent-2: #0366d6;
+    --text: #081421;
+    --muted: #4b5b66;
+    --glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));
+    --glass-blur: 8px;
+  }
+
+  /* Base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family: 'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(61,180,255,0.06), transparent 10%),
+                radial-gradient(900px 400px at 90% 90%, rgba(57,217,138,0.04), transparent 8%),
+                var(--bg-1);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    overflow-x:hidden;
+  }
+
+  .container{
+    max-width:var(--max-w); margin:0 auto; padding:28px;
+  }
+
+  /* NAV */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:12px 0;
+  }
+  .brand{
+    display:flex; gap:12px; align-items:center;
+    text-decoration:none; color:var(--text);
+  }
+  .logo{
+    width:48px; height:48px; border-radius:10px; overflow:hidden; flex:0 0 48px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    box-shadow: 0 6px 20px rgba(2,6,14,0.6), inset 0 -6px 30px rgba(255,255,255,0.02);
+    display:grid; place-items:center; border:1px solid var(--glass-border);
+  }
+  .brand h1{font-size:16px;margin:0;font-weight:700; font-family: 'Montserrat', sans-serif}
+  .nav .actions{display:flex; gap:10px; align-items:center}
+  .btn{
+    padding:10px 14px; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer;
+    border:1px solid transparent; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(90deg,var(--accent), var(--accent-2));
+    color:#011216; box-shadow: 0 8px 30px rgba(59,180,136,0.12);
+  }
+  .btn-ghost{
+    background:transparent; border:1px solid var(--glass-border); color:var(--text);
+  }
+  .btn:active{transform:translateY(1px)}
+  .icon-sm{width:18px;height:18px;display:inline-block}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns:1fr; gap:22px; align-items:center;
+    padding:28px 0 48px;
+  }
+  .hero-inner{
+    background: var(--glass-gradient);
+    border:1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-radius: var(--radius);
+    padding:28px;
+    box-shadow: 0 6px 30px rgba(2,6,14,0.5);
+    display:flex; gap:22px; align-items:center;
+    flex-wrap:wrap;
+  }
+
+  .hero-left{flex:1; min-width:240px}
+  .hero-right{width:320px; max-width:40%; min-width:240px}
+
+  .hero-title{font-family:'Montserrat',sans-serif; font-size:28px; margin-bottom:8px}
+  .hero-sub{color:var(--muted); margin-bottom:18px}
+
+  .avatar{
+    width:110px; height:110px; border-radius:18px; overflow:hidden; border:1px solid var(--glass-border);
+    background-image:url('https://cdn-sdotid.adg.id/images/04bb90c0-7902-43f5-8c60-b9942f70829f_171x171.webp.jpeg');
+    background-size:cover; background-position:center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    transform-origin:center;
+    transition:transform .6s cubic-bezier(.2,.9,.3,1);
+  }
+  .avatar.float{animation: float 4s ease-in-out infinite}
+
+  @keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-10px) rotate(-1deg)}
+    100%{transform:translateY(0)}
+  }
+
+  .hero-stats{display:flex; gap:10px; flex-wrap:wrap}
+  .stat{
+    background: rgba(255,255,255,0.02); border-radius:10px; padding:10px 12px; min-width:96px;
+    border:1px solid var(--glass-border); text-align:center;
+  }
+  .stat strong{display:block; font-size:18px; color:var(--text)}
+  .stat small{display:block; color:var(--muted); margin-top:4px}
+
+  /* FEATURES (grid) */
+  .features{
+    margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  }
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid var(--glass-border);
+    padding:18px; border-radius:12px; min-height:120px;
+    transition:transform .25s ease, box-shadow .25s ease;
+    backdrop-filter: blur(var(--glass-blur));
+  }
+  .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 50px rgba(2,6,14,0.6) }
+  .card h3{margin:0 0 8px; font-size:16px}
+  .card p{color:var(--muted); font-size:14px; margin:0}
+
+  /* Sections */
+  section{padding:36px 0}
+  .section-title{font-size:20px; font-weight:700; margin-bottom:12px}
+  .muted{color:var(--muted)}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 340px; gap:18px}
+  .form{
+    background:var(--panel); padding:18px; border-radius:12px;border:1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+  }
+  .form label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+  .form input, .form textarea{
+    width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.03);
+    background:transparent; color:var(--text);
+    outline:none; resize:vertical;
+  }
+  .form textarea{min-height:110px}
+
+  /* FOOTER */
+  footer{padding:20px 0; opacity:0.9; color:var(--muted); border-top:1px solid rgba(255,255,255,0.02); margin-top:32px}
+
+  /* Scroll reveal helpers (initial state) */
+  .reveal{opacity:0; transform: translateY(18px); transition:opacity .6s cubic-bezier(.2,.9,.3,1), transform .6s cubic-bezier(.2,.9,.3,1)}
+  .reveal.revealed{opacity:1; transform: none}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .hero-right{width:100%}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .features{grid-template-columns:1fr}
+    .brand h1{font-size:15px}
+    .hero-title{font-size:20px}
+  }
+
+  /* Tiny accessibility focus */
+  .btn:focus, a:focus {outline:2px solid rgba(61,180,255,0.12); outline-offset:3px; border-radius:8px}
+</style>
+</head>
+<body>
+
+  <div class="container nav" role="navigation" aria-label="Top navigation">
+    <a class="brand" href="#">
+      <div class="logo" aria-hidden="true">
+        <!-- simple mark -->
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="rgba(255,255,255,0.03)"/>
+          <path d="M6 12h12M12 6v12" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SMK 17 Agustus 1945-2</h1>
+        <div style="font-size:12px;color:var(--muted)">E-Raport Sekolah</div>
+      </div>
+    </a>
+
+    <div class="actions" role="toolbar" aria-label="Actions">
+      <button class="btn btn-ghost" id="theme-toggle" title="Toggle light/dark" aria-pressed="false" aria-label="Toggle theme">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+        <span style="font-size:13px">Light</span>
+      </button>
+
+      <a class="btn btn-primary" href="https://corp-oct-lover-dover.trycloudflare.com" target="_blank" rel="noopener" aria-label="Login E-Raport">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none"><path d="M12 2v6l4-4" stroke="#011216" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Login
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="container hero">
+    <div class="hero-inner reveal">
+      <div class="hero-left">
+        <div class="hero-title">E-Raport SMK 17 Agustus 1945-2 Jakarta</div>
+        <div class="hero-sub muted">Sistem rapor digital untuk guru, siswa, dan orang tua — aman, cepat, dan responsif.</div>
+
+        <div class="hero-stats" aria-hidden="true">
+          <div class="stat"><strong>4</strong><small>Kompetensi kejuruan</small></div>
+          <div class="stat"><strong>500+</strong><small>Siswa</small></div>
+          <div class="stat"><strong>100%</strong><small>Responsif</small></div>
+        </div>
+
+        
+      </div>
+
+      <div class="hero-right" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div class="avatar float" title="Logo Sekolah" role="img" aria-label="Logo SMK"></div>
+
+        <div style="width:100%;background:transparent;text-align:center">
+          <div style="font-size:13px;color:var(--muted)">By: <strong style="color:var(--text)">Mohammad Rusdi</strong></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <div class="section-title reveal">Kontak & Dukungan</div>
+    <div class="muted reveal">Hubungi pihak sekolah atau tim pengembang untuk training dan integrasi.</div>
+
+    <div class="contact-grid" style="margin-top:16px">
+      <div class="form reveal" data-delay="0.05">
+        <form id="contactForm" onsubmit="handleContact(event)">
+          <label for="name">Nama</label>
+          <input id="name" name="name" placeholder="Nama Anda" required>
+
+          <label for="email" style="margin-top:10px">Email</label>
+          <input id="email" name="email" type="email" placeholder="nama@domain.com" required>
+
+          <label for="message" style="margin-top:10px">Pesan</label>
+          <textarea id="message" name="message" placeholder="Tanyakan tentang integrasi / demo..." required></textarea>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+            <button type="button" class="btn btn-ghost" onclick="prefill()">Isi contoh</button>
+          </div>
+        </form>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card reveal" data-delay="0.12">
+          <h3>Alamat Sekolah</h3>
+          <p class="muted" style="margin-top:6px">Jl. Tebet Dalam III-A Jakarta Selatan</p>
+          <p style="margin-top:8px"><strong>Telepon:</strong> ( 021 ) 8305784 </p>
+        </div>
+
+        <div class="card reveal" data-delay="0.18">
+          <h3>Jam Operasional</h3>
+          <p class="muted" style="margin-top:6px">Senin - Jumat, 07:00 - 14:30</p>
+        </div>
+
+        <div class="card reveal" data-delay="0.24">
+          <h3>Media Sosial</h3>
+          <p class="muted" style="margin-top:8px">Facebook • Instagram • Website</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="font-size:13px">© <strong>SMK 17 Agustus 1945-2 Jakarta</strong> — All rights reserved.</div>
+      <div style="font-size:13px;color:var(--muted)">Dibuat oleh Mohammad Rusdi •</div>
+    </div>
+  </footer>
+
+<script>
+/* =============================
+   Theme toggle (default dark)
+   Adds/removes html.light-mode class
+   ============================= */
+(function(){
+  const html = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+
+  // start in dark; user can switch — remember with localStorage
+  const saved = localStorage.getItem('site-theme');
+  if(saved === 'light'){ html.classList.add('light-mode'); btn.setAttribute('aria-pressed','true'); btn.querySelector('span').textContent = 'Dark'; }
+
+  btn.addEventListener('click', () => {
+    html.classList.toggle('light-mode');
+    const isLight = html.classList.contains('light-mode');
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.querySelector('span').textContent = isLight ? 'Dark' : 'Light';
+    localStorage.setItem('site-theme', isLight ? 'light':'dark');
+  });
+})();
+
+/* =============================
+   Scroll reveal (IntersectionObserver)
+   Adds .revealed with optional data-delay
+   ============================= */
+(function(){
+  const revealedElements = document.querySelectorAll('.reveal');
+  const options = { root: null, rootMargin: '0px', threshold: 0.12 };
+
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const delay = parseFloat(el.dataset.delay || 0);
+        setTimeout(()=> el.classList.add('revealed'), Math.round(delay*1000));
+        observer.unobserve(el);
+      }
+    });
+  }, options);
+
+  revealedElements.forEach((el, i) => {
+    // stagger small defaults for groups without explicit delay
+    if(!el.dataset.delay) el.dataset.delay = (i * 0.04).toFixed(2);
+    io.observe(el);
+  });
+})();
+
+/* =============================
+   Simple contact form handler (local demo)
+   Replace with real backend endpoint as needed
+   ============================= */
+function handleContact(e){
+  e.preventDefault();
+  const name = e.target.name.value.trim();
+  const email = e.target.email.value.trim();
+  const message = e.target.message.value.trim();
+
+  if(!name || !email || !message) return alert('Lengkapi semua kolom.');
+
+  // Simulate send
+  const btn = e.target.querySelector('button[type="submit"]');
+  const prev = btn.textContent;
+  btn.textContent = 'Mengirim...';
+  btn.disabled = true;
+
+  setTimeout(()=>{
+    alert('Pesan terkirim. Terima kasih, ' + name + '!');
+    e.target.reset();
+    btn.textContent = prev;
+    btn.disabled = false;
+  }, 900);
+}
+
+/* Prefill sample */
+function prefill(){
+  document.getElementById('name').value = 'Bapak/Ibu Contoh';
+  document.getElementById('email').value = 'user@example.com';
+  document.getElementById('message').value = 'Saya ingin informasi demo e-raport dan integrasi SIS.';
+}
+
+/* Small accessibility: allow keyboard to "press" ghost links */
+document.addEventListener('keydown', (ev) => {
+  if(ev.key === 'Escape') {
+    // optional: close modals if any in future
+  }
+});
+
+/* Optional: subtle parallax mouse background for desktop only */
+(function(){
+  let supports = window.matchMedia('(pointer: fine)').matches;
+  if(!supports) return;
+  const onMove = (e)=>{
+    const x = (e.clientX / window.innerWidth) * 100;
+    const y = (e.clientY / window.innerHeight) * 100;
+    document.body.style.backgroundPosition = `${x}% ${y}%`;
+  };
+  window.addEventListener('mousemove', onMove, {passive:true});
+})();
+</script>
+
+</body>
+</html>
